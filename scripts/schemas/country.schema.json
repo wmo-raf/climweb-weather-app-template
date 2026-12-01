@@ -77,6 +77,15 @@
           "pattern": "^[A-Z]{2}$",
           "errorMessage": "must be a two-letter country code in capitals, e.g. \"TZ\""
         },
+        "location_data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "sources"],
+          "properties": {
+            "mode": { "enum": ["geonames", "merge", "replace"] },
+            "sources": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^data/geo/custom/.+\\.(csv|json)$" } }
+          }
+        },
         "default_cities": {
           "type": "string",
           "pattern": "^data/.+\\.json$",
@@ -90,7 +99,7 @@
       "additionalProperties": false,
       "required": ["provider", "api_url", "fallback_api_url", "user_agent"],
       "properties": {
-        "provider": { "enum": ["yr"] },
+        "provider": { "enum": ["yr", "ethimet"] },
         "api_url": { "$ref": "#/definitions/url" },
         "fallback_api_url": { "$ref": "#/definitions/url" },
         "user_agent": { "$ref": "#/definitions/text" }

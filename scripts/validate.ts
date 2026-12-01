@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { loadCustomPlaces, LocationConfig } from '../lib/geo/custom-locations';
 /**
  * Validates this country's settings before they are handed to the app:
  *
@@ -284,6 +285,10 @@ function checkCountry(root: string, country: Json, validate: ValidateFunction, r
 
   if (isObject(region)) {
     const { timezone, bbox, default_cities } = region;
+    if (valid && region.location_data) {
+      try { loadCustomPlaces(root, region.location_data as LocationConfig, bbox as number[]); }
+      catch (error) { report.error(file, `region.location_data: ${(error as Error).message}`); }
+    }
     if (typeof timezone === 'string' && timezone !== 'UTC' && !Intl.supportedValuesOf('timeZone').includes(timezone)) {
       report.error(file, `region.timezone "${timezone}" isn't a known timezone, e.g. "Africa/Dar_es_Salaam"`);
     }

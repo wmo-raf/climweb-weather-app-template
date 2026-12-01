@@ -4,9 +4,9 @@
   "core_version": "v1.8.0",
 
   "app": {
-    "name": "ClimWeb Weather App",
-    "ios_bundle_id": "org.example.weather",
-    "android_package": "org.example.weather",
+    "name": "EMI Weather App",
+    "ios_bundle_id": "gov.ethiomet.mobapp",
+    "android_package": "gov.ethiomet.mobapp",
     "eas_project_id": "",
     "app_store_url": "",
     "play_store_url": ""
@@ -23,16 +23,17 @@
 
   "region": {
     "timezone": "UTC",
-    "bbox": [-180, -90, 180, 90],
+    "bbox": [33.00, 3.40, 48.00, 14.89],
     "geonames_country": "ET",
-    "default_cities": "data/geo/cities.json"
+    "default_cities": "data/geo/cities.json",
+    "location_data": { "mode": "merge", "sources": ["data/geo/custom/cities.csv", "data/geo/custom/airports.csv", "data/geo/custom/locations.csv"] }
   },
 
   "forecast": {
-    "provider": "yr",
-    "api_url": "https://api.met.no/weatherapi/locationforecast/2.0",
-    "fallback_api_url": "https://api.met.no/weatherapi/locationforecast/2.0",
-    "user_agent": "ClimWeb Weather App"
+    "provider": "ethimet",
+    "api_url": "https://mobapp.ethiomet.gov.et/forecast.json",
+    "fallback_api_url": "https://api.met.no/weatherapi/locationforecast/2.0/complete",
+    "user_agent": "EMI Weather App (https://www.ethiomet.gov.et)"
   },
 
   "alerts": {
