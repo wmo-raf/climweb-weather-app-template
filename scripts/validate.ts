@@ -285,6 +285,10 @@ function checkCountry(root: string, country: Json, validate: ValidateFunction, r
 
   if (isObject(region)) {
     const { timezone, bbox, default_cities } = region;
+    const gps = region.exact_gps_location_forecast;
+    if (isObject(gps) && typeof gps.place_name_distance_km === 'number' && typeof gps.near_place_distance_km === 'number' && gps.place_name_distance_km >= gps.near_place_distance_km) {
+      report.error(file, 'region.exact_gps_location_forecast: place_name_distance_km must be less than near_place_distance_km');
+    }
     if (valid && region.location_data) {
       try { loadCustomPlaces(root, region.location_data as LocationConfig, bbox as number[]); }
       catch (error) { report.error(file, `region.location_data: ${(error as Error).message}`); }

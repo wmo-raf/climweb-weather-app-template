@@ -120,3 +120,21 @@ Run `npm run validate`, then `npm run prep -- --only geonames` and `npm run prep
 ## Getting help
 
 Open an issue in the [ClimWeb Weather App repository](https://github.com/wmo-raf/climweb-weather-app/issues).
+### GPS location enhancement
+
+Opt in to enhanced GPS resolution independently of manual place search:
+
+```json
+"exact_gps_location_forecast": {
+  "enabled": true,
+  "place_name_distance_km": 1,
+  "near_place_distance_km": 5
+}
+```
+
+Add this optional object under `region` in `country.json`. Omission or `enabled: false` preserves legacy behavior. Coverage uses the existing `region.bbox` (west, south, east, north); it is a rectangular coverage check, not an administrative boundary polygon.
+
+The enhanced core workflow requests foreground permission, obtains actual GPS coordinates, checks coverage, and uses the existing offline gazetteer only for naming. At distances up to 1 km use the place name; over 1 km and up to 5 km use “Near {{place}}”; otherwise use “Current Location”. Actual GPS coordinates must be retained for persistence and forecast requests. Permission or coverage errors must not replace a previously selected location. Manual search and its datasets remain unchanged.
+
+Preparation exports `EXPO_PUBLIC_GPS_LOCATION_ENHANCED`, `EXPO_PUBLIC_GPS_PLACE_NAME_DISTANCE_KM`, and `EXPO_PUBLIC_GPS_NEAR_PLACE_DISTANCE_KM`. Older core builds ignore these variables; the enhanced runtime requires corresponding changes in the core app. No new permission or location lookup is performed by the template itself.
+

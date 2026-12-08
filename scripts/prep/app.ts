@@ -26,6 +26,7 @@ import path from 'path';
 import { styleText } from 'util';
 import { validate } from '../validate';
 import { age, isFresh } from './cache';
+import { gpsEnvironment, type GpsLocationConfig } from './gps';
 
 const APP_REPO = 'https://github.com/wmo-raf/climweb-weather-app.git';
 export const APP_DIR = '.climweb';
@@ -87,7 +88,7 @@ export interface AppOptions {
 interface Country {
   app: { name: string; ios_bundle_id: string; android_package: string; eas_project_id: string; app_store_url: string; play_store_url: string };
   branding: Record<keyof typeof TARGETS.branding, string> & { adaptive_icon_background_colour: string };
-  region: { timezone: string; bbox: number[]; default_cities: string };
+  region: { timezone: string; bbox: number[]; default_cities: string; exact_gps_location_forecast?: GpsLocationConfig };
   forecast: { provider: string; api_url: string; fallback_api_url: string; user_agent: string };
   alerts: { provider: string };
   defaults: { language?: string; units: { temperature: string; wind: string; precipitation: string } };
@@ -236,9 +237,9 @@ function writeEnv(appDir: string, country: Country) {
   const written = new Set<string>();
   const lines = example.split('\n').map(line => {
     const key = line.match(/^\s*([A-Z0-9_]+)\s*=/)?.[1];
-    if (!key || !(key in values)) return line;
+    if (!key || (!(key in values) && !(key in gps))) return line;
     written.add(key);
-    return `${key}=${JSON.stringify(values[key])}`;
+    return `${key}=${JSON.stringify(values[key] ?? gps[key])}`;
   });
 
   const missing = Object.keys(values).filter(key => !written.has(key));
@@ -266,6 +267,7 @@ function updateAppJson(appDir: string, country: Country) {
   expo.android.package = app.android_package;
   expo.android.adaptiveIcon = {
     foregroundImage: `./${TARGETS.branding.adaptive_icon_foreground}`,
+  const gps = gpsEnvironment(region.exact_gps_location_forecast);
     backgroundColor: branding.adaptive_icon_background_colour,
   };
 
@@ -279,6 +281,10 @@ function updateAppJson(appDir: string, country: Country) {
 
   // The upstream EAS project and Expo account belong to the app's maintainers;
   // builds must go to the country's own project or none at all
+  // GPS is additive: older core versions do not declare these variables yet.
+  for (const [key, value] of Object.entries(gps)) {
+    if (!written.has(key)) lines.push(`${key}=${JSON.stringify(value)}`);
+  }
   delete expo.owner;
   if (app.eas_project_id) {
     expo.extra = { ...expo.extra, eas: { ...expo.extra?.eas, projectId: app.eas_project_id } };

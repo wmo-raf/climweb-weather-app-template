@@ -24,6 +24,11 @@
   "region": {
     "timezone": "UTC",
     "bbox": [33.00, 3.40, 48.00, 14.89],
+    "exact_gps_location_forecast": {
+      "enabled": true, 
+      "place_name_distance_km": 1, 
+      "near_place_distance_km": 5 
+    },
     "geonames_country": "ET",
     "default_cities": "data/geo/cities.json",
     "location_data": { "mode": "merge", "sources": ["data/geo/custom/cities.csv", "data/geo/custom/airports.csv", "data/geo/custom/locations.csv"] }
