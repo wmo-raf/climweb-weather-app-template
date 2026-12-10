@@ -25,7 +25,6 @@
     "timezone": "UTC",
     "bbox": [33.00, 3.40, 48.00, 14.89],
     "exact_gps_location_forecast": {
-      "enabled": true, 
       "place_name_distance_km": 1, 
       "near_place_distance_km": 5 
     },

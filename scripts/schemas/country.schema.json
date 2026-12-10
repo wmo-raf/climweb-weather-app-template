@@ -80,9 +80,8 @@
         "exact_gps_location_forecast": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled", "place_name_distance_km", "near_place_distance_km"],
+          "required": ["place_name_distance_km", "near_place_distance_km"],
           "properties": {
-            "enabled": { "type": "boolean" },
             "place_name_distance_km": { "type": "number", "minimum": 0 },
             "near_place_distance_km": { "type": "number", "exclusiveMinimum": 0 }
           }
