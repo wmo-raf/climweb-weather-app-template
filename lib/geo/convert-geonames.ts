@@ -22,7 +22,7 @@ import fs from 'fs';
 import path from 'path';
 import readline from 'readline';
 // @ts-ignore — trie-search has no bundled types
-const TrieSearch = require('trie-search');
+import { Place, mergePlaces, writeLocationAssets } from './custom-locations';
 
 // Column indices in the tab-delimited dump
 const COL = {
@@ -304,15 +304,6 @@ const FEATURE_CODE_MAP: Record<string, string> = {
   'V.SCRB':  'scrubland',
 };
 
-type Place = {
-  name: string;
-  latitude: number;
-  longitude: number;
-  elevation: number | null;
-  admin1: string | null;
-  admin2: string | null;
-  feature: string | null;
-};
 
 function loadAdmin1Codes(filePath: string): Map<string, string> {
   const map = new Map<string, string>();
@@ -348,6 +339,7 @@ export type ConvertOptions = {
   /** Feature classes to keep, e.g. ['P']; all classes when omitted */
   featureClasses?: string[];
   outputDir: string;
+  customPlaces?: Place[];
 };
 
 /**
@@ -359,7 +351,6 @@ export async function convertGeonames(options: ConvertOptions): Promise<number> 
   const featureClasses: Set<string> | null = options.featureClasses?.length
     ? new Set(options.featureClasses.map((c) => c.trim().toUpperCase()))
     : null;
-  const outputFile = path.join(outputDir, 'geonames.json');
 
   for (const file of [inputFile, admin1File, admin2File]) {
     if (!fs.existsSync(file)) throw new Error(`Input file not found: ${file}`);
@@ -403,6 +394,7 @@ export async function convertGeonames(options: ConvertOptions): Promise<number> 
     const admin2 = admin2Map.get(admin2LookupKey) ?? null;
 
     places.push({
+      geonameId: cols[0],
       name: cols[COL.name],
       latitude: parseFloat(cols[COL.latitude]),
       longitude: parseFloat(cols[COL.longitude]),
@@ -413,29 +405,7 @@ export async function convertGeonames(options: ConvertOptions): Promise<number> 
     });
   }
 
-  const json = JSON.stringify(places, null, 2);
-
-  fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(outputFile, json, 'utf-8');
-  console.error(`Wrote ${places.length} places to ${outputFile}`);
-
-  const dataset = places.map((place, idx) => ({
-    id: idx,
-    title: place.name,
-    region: place.admin2,
-  }));
-
-  const datasetPath = path.join(outputDir, 'dataset.json');
-  fs.writeFileSync(datasetPath, JSON.stringify(dataset), 'utf-8');
-  console.error(`Wrote ${dataset.length} dataset entries to ${datasetPath}`);
-
-  const trie = new TrieSearch('title');
-  trie.addAll(dataset);
-  const triePath = path.join(outputDir, 'trie.json');
-  fs.writeFileSync(triePath, JSON.stringify(trie.root), 'utf-8');
-  console.error(`Wrote trie to ${triePath}`);
-
-  return places.length;
+  return writeLocationAssets(mergePlaces(places, options.customPlaces ?? []), outputDir);
 }
 
 async function cli(): Promise<void> {

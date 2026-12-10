@@ -96,6 +96,44 @@ When this template improves, a pull request titled **"Template updates from clim
 
 Signing keys, app store accounts and Firebase files are **never** stored in this repository. The key that `npm run apk` generates stays on your computer and is for APKs you share yourself, not for app store builds. Store credentials are set up once in your organisation's EAS project and GitHub secrets (`EXPO_TOKEN`), usually by your IT team together with the ClimWeb team.
 
+### Custom location data
+
+The optional `region.location_data` setting controls the offline gazetteer:
+
+```json
+"location_data": {
+  "mode": "merge",
+  "sources": ["data/geo/custom/locations.csv"]
+}
+```
+
+- `geonames` (default when omitted): use the country dump only.
+- `merge`: append custom places or explicitly correct an existing GeoNames record.
+- `replace`: use only custom places; no GeoNames download is required.
+
+Sources are UTF-8 CSV or JSON arrays under `data/geo/custom/`. The provided CSV is an empty template, not a verified national dataset. 
+Required fields are `location_id` (unique across sources), `name`, `latitude`, `longitude`. Optional fields include `geoname_id` (existing GeoNames ID for a correction in merge mode), `elevation`, `admin1` to `admin4`, `feature`, `source`, `name_am`, `name_om`, `name_ti`, `name_so`, `name_sw`, and pipe-separated `aliases`. 
+JSON can use an aliases array and a `names` object. Corrections require a complete custom record; its values take precedence. Unmatched IDs and repeated correction targets fail preparation. Same-name settlements are preserved separately; review possible duplicates before importing. Search aliases return the canonical place name and coordinates; they do not localize the display name automatically.
+
+Run `npm run validate`, then `npm run prep -- --only geonames` and `npm run prep -- --only app`. The three generated files must stay together; do not edit them separately. To test the custom location pipeline: `npx tsx lib/geo/custom-locations.test.ts`.
+
 ## Getting help
 
 Open an issue in the [ClimWeb Weather App repository](https://github.com/wmo-raf/climweb-weather-app/issues).
+### GPS location enhancement
+
+Configure display-name distances for GPS forecasts:
+
+```json
+"exact_gps_location_forecast": {
+  "place_name_distance_km": 1,
+  "near_place_distance_km": 5
+}
+```
+
+Add this optional object under `region` in `country.json`. When omitted, the default naming thresholds are 1 km and 5 km. Exact-coordinate GPS forecasts are always enabled in a compatible core. Coverage uses the existing `region.bbox` (west, south, east, north); it is a rectangular coverage check, not an administrative boundary polygon.
+
+The core workflow requests foreground permission, obtains actual GPS coordinates, checks coverage, and uses the existing offline gazetteer only for naming. At distances up to 1 km use the place name; over 1 km and up to 5 km use “Near {{place}}”; otherwise use “Current Location”. Actual GPS coordinates must be retained for persistence and forecast requests. Permission or coverage errors must not replace a previously selected location. Manual search and its datasets remain unchanged.
+
+Preparation exports `EXPO_PUBLIC_GPS_PLACE_NAME_DISTANCE_KM`, and `EXPO_PUBLIC_GPS_NEAR_PLACE_DISTANCE_KM`. Older core builds ignore these variables; exact-coordinate behavior requires a compatible core app. No new permission or location lookup is performed by the template itself.
+
