@@ -1,0 +1,45 @@
+location_id,geoname_id,name,latitude,longitude,elevation,admin1,admin2,admin3,admin4,feature,source,name_am,name_om,name_ti,name_so,aliases
+ET-AIRPORT-001,,Addis Ababa Bole International Airport,8.97789,38.79932,,Addis Ababa,Bole Sub City,,,airport,,,,,,ADD|HAAB
+ET-AIRPORT-002,,Aba Tenna Dejazmach Yilma International Airport,9.6247,41.8542,,Dire Dawa,,,,airport,,,,,,DIR|HADR
+ET-AIRPORT-003,,Alula Aba Nega Airport,13.46736,39.53358,,Tigray,Mekelle Special Zone,,,airport,,,,,,MQX|HAMK
+ET-AIRPORT-004,,Bahir Dar Ginbot Haya Airport,11.60808,37.32164,,Amhara,Bahir Dar Special Zone,,,airport,,,,,,BJR|HABD
+ET-AIRPORT-005,,Gondar Atse Tewodros Airport,12.5186,37.4342,,Amhara,Central Gondar Zone,,,airport,,,,,,GDQ|HAGN
+ET-AIRPORT-006,,Hawassa Airport,7.095,38.493,,Sidama,,,,airport,,,,,,AWA|HALA
+ET-AIRPORT-007,,Jimma Aba Segud Airport,7.66609,36.81664,,Oromia,Jimma Special Zone,,,airport,,,,,,JIM|HAJM
+ET-AIRPORT-008,,Gerad Wilwal International Airport,9.33245,42.9121,,Somali,Fafan Zone,,,airport,,,,,,JIJ|HAJJ
+ET-AIRPORT-009,,Lalibela Airport,11.9749,38.9821,,Amhara,North Wollo Zone,,,airport,,,,,,LLI|HALL
+ET-AIRPORT-010,,Axum Emperor Yohannes IV Airport,14.1469,38.7736,,Tigray,Central Tigray Zone,,,airport,,,,,,AXU|HAAX
+ET-AIRPORT-011,,Arba Minch Airport,6.03986,37.5903,,South Ethiopia Regional State,Gamo Zone,,,airport,,,,,,AMH|HAAM
+ET-AIRPORT-012,,Kombolcha Airport,11.0825,39.7136,,Amhara,South Wollo Zone,,,airport,,,,,,DSE|HADC
+ET-AIRPORT-013,,Asosa Airport,10.0189,34.5856,,Benishangul-Gumuz,Assosa Zone,,,airport,,,,,,ASO|HASO
+ET-AIRPORT-014,,Gambela Airport,8.12867,34.5631,,Gambela,Anuak Zone,,,airport,,,,,,GMB|HAGM
+ET-AIRPORT-015,,Semera Airport,11.7897,40.9961,,Afar,Awsi Rasu,,,airport,,,,,,SZE|HASM
+ET-AIRPORT-016,,Gode Ugaas Miraad Airport,5.93513,43.5787,,Somali,Shabelle Zone,,,airport,,,,,,GDE|HAGO
+ET-AIRPORT-017,,Kebri Dahar Airport,6.73111,44.2403,,Somali,Korahe Zone,,,airport,,,,,,ABK|HAKD
+ET-AIRPORT-018,,Bale Robe Airport,7.11889,40.0497,,Oromia,Bale Zone,,,airport,,,,,,GOB|HAGB
+ET-AIRPORT-019,,Jinka Baco Airport,5.75472,36.5619,,South Ethiopia Regional State,South Omo Zone,,,airport,,,,,,BCO|HAJK
+ET-AIRPORT-020,,Shire General Hayelom Araya Airport,14.0789,38.2708,,Tigray,North Western Tigray Zone,,,airport,,,,,,SHC|HASR
+ET-AIRPORT-021,,Humera Airport,13.8294,36.8819,,Tigray,Western Tigray Zone,,,airport,,,,,,HUE|HAHU
+ET-AIRPORT-022,,Dembidollo Airport,8.554,34.858,,Oromia,Kelem Welega Zone,,,airport,,,,,,DEM|HADD
+ET-AIRPORT-023,,Nekemte Airport,9.04806,36.4633,,Oromia,East Welega Zone,,,airport,,,,,,NEK|HANK
+ET-AIRPORT-024,,Debre Markos Airport,10.3215,37.74189,,Amhara,East Gojjam Zone,,,airport,,,,,,DBM|HADM
+ET-AIRPORT-025,,Debre Tabor Airport,11.88481,38.00924,,Amhara,South Gondar Zone,,,airport,,,,,,DBT|HADT
+ET-AIRPORT-026,,Harar Meda Airport,8.71456,39.0085,,Oromia,East Shewa Zone,,,airport,,,,,,QHR|HAHM
+ET-AIRPORT-027,,Beica Airport,9.3864,34.5219,,Oromia,West Welega Zone,,,airport,,,,,,BEI|HABE
+ET-AIRPORT-028,,Mendi Airport,9.77222,35.1061,,Oromia,West Welega Zone,,,airport,,,,,,NDM|HAMN
+ET-AIRPORT-029,,Nejjo Airport,9.52194,35.4956,,Oromia,West Welega Zone,,,airport,,,,,,NEJ|HANJ
+ET-AIRPORT-030,,Gore Airport,8.16028,35.5536,,Oromia,Illubabor Zone,,,airport,,,,,,GOR|HAGR
+ET-AIRPORT-031,,Mizan Teferi Airport,6.96056,35.5528,,South West Ethiopia Peoples' Region,Bench Sheko Zone,,,airport,,,,,,MTF|HAMT
+ET-AIRPORT-032,,Tippi Airport,7.19778,35.4258,,South West Ethiopia Peoples' Region,Sheka Zone,,,airport,,,,,,TIE|HATP
+ET-AIRPORT-033,,Tum Airport,6.26278,35.5247,,South West Ethiopia Peoples' Region,West Omo Zone,,,airport,,,,,,TUJ
+ET-AIRPORT-034,,Mui River Airport,5.84417,35.7525,,South West Ethiopia Peoples' Region,West Omo Zone,,,airport,,,,,,MUJ|HAMR
+ET-AIRPORT-035,,Wolaita Sodo Airport,6.84389,37.7567,,South Ethiopia Regional State,Wolayita Zone,,,airport,,,,,,SXU|HASD
+ET-AIRPORT-036,,Shakiso Airport,5.71667,38.9167,,Oromia,Guji Zone,,,airport,,,,,,SKR|HASK
+ET-AIRPORT-037,,Negele Borana Abageda Airport,5.29167,39.75,,Oromia,Guji Zone,,,airport,,,,,,EGL|HANG
+ET-AIRPORT-038,,Ghinnir Airport,7.13194,40.7081,,Oromia,East Bale Zone,,,airport,,,,,,GNN|HAGH
+ET-AIRPORT-039,,Mekane Selam Airport,10.7422,38.7589,,Amhara,South Wollo Zone,,,airport,,,,,,MKS|HAMA
+ET-AIRPORT-040,,Beles Airport,11.2731,36.4058,,Benishangul-Gumuz,Metekel Zone,,,airport,,,,,,PWI|HAPW
+ET-AIRPORT-041,,Shilavo Airport,6.0825,44.7636,,Somali,Korahe Zone,,,airport,,,,,,HIL|HASL
+ET-AIRPORT-042,,Kelafo East Airport,5.58861,44.205,,Somali,Shabelle Zone,,,airport,,,,,,LFO|HAKL
+ET-AIRPORT-043,,Warder Airport,6.97361,45.3444,,Somali,Dollo Zone,,,airport,,,,,,WRA|HAWR
+ET-AIRPORT-044,,Geladi Airport,6.95389,46.4178,,Somali,Dollo Zone,,,airport,,,,,,GLC|HAGL

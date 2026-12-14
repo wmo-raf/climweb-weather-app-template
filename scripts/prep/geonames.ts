@@ -18,6 +18,7 @@ import { pipeline } from 'stream/promises';
 import type { ReadableStream } from 'stream/web';
 import { setTimeout as sleep } from 'timers/promises';
 import yauzl from 'yauzl';
+import { loadCustomPlaces, writeLocationAssets, LocationConfig } from '../../lib/geo/custom-locations';
 import { convertGeonames } from '../../lib/geo/convert-geonames';
 import { age, cachePath, isFresh } from './cache';
 
@@ -127,6 +128,12 @@ async function downloadCountry(code: string, tmpDir: string, useCache: boolean):
 }
 
 export async function prepGeonames({ root, country, featureClass, cache = true }: GeonamesOptions): Promise<void> {
+  const settings = JSON.parse(fs.readFileSync(path.join(root, 'country.json'), 'utf8'));
+  const config: LocationConfig = settings.region.location_data ?? { mode: 'geonames', sources: [] };
+  if (!['geonames', 'merge', 'replace'].includes(config.mode) || !Array.isArray(config.sources)) throw new Error('Invalid location_data configuration');
+  if (country && country.toUpperCase() !== settings.region.geonames_country && config.mode !== 'geonames') throw new Error('Custom locations require the configured country');
+  const customPlaces = loadCustomPlaces(root, config, settings.region.bbox);
+  if (config.mode === 'replace') { writeLocationAssets(customPlaces, path.join(root, 'data/geo')); return; }
   const code = (country ?? countryFromSettings(root)).trim().toUpperCase();
   if (!/^[A-Z]{2}$/.test(code)) {
     throw new Error(`"${code}" isn't a two-letter country code; set region.geonames_country in country.json or pass --country`);
@@ -146,6 +153,7 @@ export async function prepGeonames({ root, country, featureClass, cache = true }
       admin2File,
       featureClasses: featureClass ? featureClass.split(',') : DEFAULT_FEATURE_CLASSES,
       outputDir: path.join(root, 'data/geo'),
+      customPlaces,
     });
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
